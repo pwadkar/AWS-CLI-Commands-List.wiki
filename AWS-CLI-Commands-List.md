@@ -45,10 +45,11 @@ Default output format [json]:
 	}]
 }
 
-
 **Once you create a s3 bucket with a region you will have to create a export task using below script or from Console you can export the data for a date range**
 
+
 PS C:\Program Files\Amazon\AWSCLI> aws logs create-export-task --task-name "my-log-group-09-10-2015" --log-group-name "Converter-Custom" --from 1458751320 --to 1458782700 --destination "mdt-cw-logs1" --destination-prefix "exportcw"
+
 {
     "taskId": "f1481131-9175-4183-a905-ee6841ff6501"
 }
