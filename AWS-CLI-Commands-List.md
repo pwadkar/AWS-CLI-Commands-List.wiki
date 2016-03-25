@@ -20,6 +20,7 @@ Default output format [json]:
  aws s3api create-bucket --bucket my-bucket --region us-west-2 --create-bucket-configuration LocationConstraint=us-west-2
 
 **---Policy to be added to teh S3 Bucket using add Policy option**
+
 {
 	"Version": "2012-10-17",
 	"Statement": [{
