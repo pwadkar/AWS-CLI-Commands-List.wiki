@@ -15,3 +15,39 @@ Default output format [json]:
 
 //s3api gives perfect count
 * aws s3api list-objects --bucket ebs-deploybles --query "[length(Contents[])]"
+
+**--Creating location specific s3 bucket**
+ aws s3api create-bucket --bucket my-bucket --region us-west-2 --create-bucket-configuration LocationConstraint=us-west-2
+
+**---Policy to be added to teh S3 Bucket using add Policy option**
+{
+	"Version": "2012-10-17",
+	"Statement": [{
+		"Action": "s3:GetBucketAcl",
+		"Effect": "Allow",
+		"Resource": "arn:aws:s3:::xxx-cw-logs1",
+		"Principal": {
+			"Service": "logs.us-west-2.amazonaws.com"
+		}
+	}, {
+		"Action": "s3:PutObject",
+		"Effect": "Allow",
+		"Resource": "arn:aws:s3:::xxx-cw-logs1/*",
+		"Condition": {
+			"StringEquals": {
+				"s3:x-amz-acl": "bucket-owner-full-control"
+			}
+		},
+		"Principal": {
+			"Service": "logs.us-west-2.amazonaws.com"
+		}
+	}]
+}
+
+
+**Once you create a s3 bucket with a region you will have to create a export task using below script or from Console you can export the data for a date range**
+
+PS C:\Program Files\Amazon\AWSCLI> aws logs create-export-task --task-name "my-log-group-09-10-2015" --log-group-name "Converter-Custom" --from 1458751320 --to 1458782700 --destination "mdt-cw-logs1" --destination-prefix "exportcw"
+{
+    "taskId": "f1481131-9175-4183-a905-ee6841ff6501"
+}
